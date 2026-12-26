@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13161c">
+<title>Foto Redesign Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101217;--surface:#191d25;--surface2:#20252e;--line:#303640;--muted:#a6aebc;--text:#f4f6fb;--accent:#d4f877;--accentText:#1b280b;--radius:15px;--shadow:0 12px 40px #0002}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button,select{cursor:pointer}
+button{color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}
+.topbar{border-bottom:1px solid var(--line);background:#171a20;position:sticky;top:0;z-index:10}
+.topbar-inner{max-width:1390px;padding:14px 28px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:720;letter-spacing:-.3px;font-size:17px}
+.logo{height:36px;width:36px;border-radius:10px;background:var(--accent);color:var(--accentText);display:grid;place-items:center;font-size:24px;line-height:1}
+.toplinks{display:flex;align-items:center;gap:16px}
+.toplinks a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:620}
+.toplinks a:hover{color:var(--accent)}
+.wrapper{max-width:1390px;margin:auto;padding:36px 28px 48px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 25px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.04;letter-spacing:-1.9px;margin-bottom:12px}
+h2{font-size:20px;font-weight:710;letter-spacing:-.42px}
+h3{font-size:14px;font-weight:730}
+.muted{color:var(--muted)}
+.intro p{max-width:660px}
+.small{font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:21px 23px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-body{padding:0 23px 23px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:13px;font-weight:650;line-height:1.2;min-height:40px;transition:background .15s,border .15s,transform .15s}
+.btn:hover{background:#2b3240;border-color:#586273}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
+.btn.primary:hover{background:#e2ffa1;border-color:#e2ffa1}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ffb5b5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.quick{border:1px solid #3c4630;background:#20291d;padding:15px;border-radius:11px;margin:0 0 22px}
+.quick label{display:block;color:#e3efcc;font-size:12px;letter-spacing:.03em;font-weight:700;margin-bottom:8px}
+.quick select{background-color:#151d15;border-color:#45543b}
+.group{margin-top:22px}
+.group:first-child{margin-top:0}
+.group-heading{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.group-heading h3{white-space:nowrap;color:#dfe3ed}
+.rule{height:1px;background:var(--line);flex:1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px}
+.field label,.field-label{display:block;color:#c6ceda;font-size:13px;font-weight:640;margin-bottom:7px}
+select,input[type=text],textarea{width:100%;min-width:0;background:#13171e;color:var(--text);border:1px solid #343c49;border-radius:9px;padding:11px 12px;line-height:1.35}
+select{appearance:none;padding-right:37px;background-image:linear-gradient(45deg,transparent 50%,#b5bdcc 50%),linear-gradient(135deg,#b5bdcc 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+select:hover,input:hover,textarea:hover{border-color:#5a6576}
+textarea{resize:vertical;min-height:98px}
+.full{grid-column:1/-1}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.check{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#151920;cursor:pointer;font-size:13px;color:#d9dfea}
+.check:has(input:checked){border-color:#617744;background:#232c20}
+.check input{accent-color:var(--accent);height:16px;width:16px;flex:none;margin:2px 0}
+.extra-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.right{display:flex;flex-direction:column;gap:20px;position:sticky;top:83px}
+.preview-head{border-bottom:1px solid var(--line)}
+.live{display:flex;align-items:center;gap:7px;font-size:12px;color:#a6c58e;font-weight:650}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.language{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);background:#11151a;border-radius:9px}
+.language button{border:0;border-radius:6px;padding:7px 12px;background:none;color:var(--muted);font-size:12px;font-weight:650}
+.language button[aria-pressed=true]{color:var(--text);background:#303845}
+.preview{margin:16px 21px 0;padding:17px 18px;background:#12161c;border:1px solid #333a47;border-radius:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#dce1e9;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;max-height:405px;min-height:270px;scrollbar-color:#4f5c69 #171a20}
+.preview-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 22px 16px}
+.action-area{padding:0 21px 21px}
+.copy{width:100%;font-size:15px;padding:14px;min-height:48px}
+.action-row{display:flex;gap:8px;margin-top:8px}
+.action-row button{flex:1}
+.saved-panel .panel-head{padding-bottom:10px}
+.saved{display:flex;flex-direction:column;gap:8px}
+.saved-item{display:flex;align-items:center;gap:8px;background:#151920;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.preset-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:650;font-size:13px}
+.saved-item .btn{min-height:34px;padding:7px 10px;font-size:12px}
+.empty{border:1px dashed #3c4350;padding:15px;border-radius:9px;color:var(--muted);font-size:13px}
+.file-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.file-tools .btn{font-size:12px;min-height:34px;padding:8px 10px}
+.footer{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#d4f877;color:#17220a;max-width:min(90vw,540px);padding:11px 17px;border-radius:11px;font-size:14px;font-weight:680;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;box-shadow:0 10px 24px #0005}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:15px;max-width:460px;width:calc(100% - 32px);padding:22px;box-shadow:0 15px 60px #0008}
+dialog::backdrop{background:#0009}
+dialog h2{margin-bottom:13px}
+dialog p{margin-bottom:15px;color:var(--muted);font-size:13px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.error{color:#ffb5b5;display:block;margin-top:6px;min-height:18px;font-size:13px}
+@media(min-height:950px) and (min-width:950px){.preview{max-height:470px}}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.right{position:static}.preview{min-height:240px;max-height:540px}.intro{align-items:flex-start}.toplinks{gap:12px}.wrapper{padding-top:27px}}
+@media(max-width:540px){.topbar-inner{padding:12px 16px}.brand{font-size:15px}.logo{height:31px;width:31px;font-size:20px}.toplinks a{font-size:12px}.toplinks a:first-child{display:none}.wrapper{padding:25px 14px}.intro{display:block}.intro p{font-size:14px}.layout{gap:15px}.panel-head{padding:16px 15px 13px}.panel-body{padding:0 15px 17px}.fields,.rule-grid{grid-template-columns:1fr}.group{margin-top:19px}.preview{margin:13px 15px 0;padding:12px;max-height:390px}.preview-meta{margin:10px 15px 14px}.action-area{padding:0 15px 15px}.action-row{flex-wrap:wrap}.footer{margin-top:15px}.btn{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><div class="logo" aria-hidden="true">✦</div> Foto Redesign Studio</div>
+  <nav class="toplinks" aria-label="Navigatie"><a href="#generator">Generator</a><a href="#prompt">Prompt</a><a href="#presets">Mijn presets</a></nav>
+</div></header>
+<main class="wrapper">
+  <section class="intro">
+    <div><h1>Jouw foto, een nieuwe stijl.</h1><p class="muted">Stel de gewenste bewerking samen en hergebruik de prompt bij elke nieuwe foto.</p></div>
+  </section>
+  <div class="layout">
+    <section class="panel" id="generator" aria-labelledby="settings-title">
+      <div class="panel-head"><h2 id="settings-title">Redesign-instellingen</h2><div class="toolbar"><button class="btn ghost" id="random" type="button">⤨ Willekeurig</button><button class="btn ghost" id="reset" type="button">↺ Opnieuw</button></div></div>
+      <div class="panel-body">
+        <div class="quick"><label for="preset-select">Startpreset</label><select id="preset-select"><option value="">Kies een startpreset…</option></select></div>
+        <div id="field-groups"></div>
+        <div class="group"><div class="group-heading"><h3>Randvoorwaarden</h3><span class="rule"></span></div><div class="rule-grid" id="rule-grid"></div></div>
+        <div class="group"><div class="extra-line"><label class="field-label" for="extra">Eigen wensen (optioneel)</label><span class="small muted" id="extra-count">0/800</span></div><textarea id="extra" maxlength="800" placeholder="Bijvoorbeeld: behoud de meubels, verwijder rommel en voeg marmeren accenten toe."></textarea></div>
+      </div>
+    </section>
+    <div class="right">
+      <section class="panel" id="prompt" aria-labelledby="prompt-title">
+        <div class="panel-head preview-head"><div><h2 id="prompt-title">Jouw prompt</h2><div class="live">Wordt live bijgewerkt</div></div><div class="language" aria-label="Prompttaal"><button id="lang-nl" type="button" aria-pressed="true">NL</button><button id="lang-en" type="button" aria-pressed="false">EN</button></div></div>
+        <pre class="preview" id="prompt-output" tabindex="0"></pre>
+        <div class="preview-meta small muted"><span id="char-count"></span><span id="storage-status">Lokaal opgeslagen</span></div>
+        <div class="action-area">
+          <button type="button" class="btn primary copy" id="copy">▣ &nbsp; Kopieer prompt</button>
+          <div class="action-row"><button type="button" class="btn" id="download">↓ &nbsp; Download TXT</button><button type="button" class="btn" id="save">＋ &nbsp; Opslaan als preset</button></div>
+        </div>
+      </section>
+      <section class="panel saved-panel" id="presets" aria-labelledby="presets-title">
+        <div class="panel-head"><h2 id="presets-title">Mijn presets</h2><span class="small muted" id="preset-count">0 opgeslagen</span></div>
+        <div class="panel-body"><div class="saved" id="saved-list"></div><div class="file-tools"><button class="btn ghost" id="export" type="button">Exporteren (JSON)</button><button class="btn ghost" id="import" type="button">Importeren</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      </section>
+    </div>
+  </div>
+  <footer class="footer">Gebruik de prompt samen met een foto in je eigen AI-foto-editor. Deze webapp bewerkt geen foto's. Persoonlijke presets worden alleen in jouw browser bewaard; exporteer ze als back-up.</footer>
+</main>
+<dialog id="save-dialog" aria-labelledby="dialog-title">
+  <form id="save-form"><h2 id="dialog-title">Preset opslaan</h2><p>Bewaar je huidige instellingen om ze later opnieuw te gebruiken.</p><label for="preset-name" class="field-label">Presetnaam</label><input id="preset-name" maxlength="50" type="text" required autocomplete="off" placeholder="Bijv. Luxe productfoto"><span class="error" id="save-error" role="alert"></span><div class="dialog-actions"><button class="btn ghost" type="button" id="cancel-save">Annuleren</button><button class="btn primary" type="submit">Opslaan</button></div></form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Activeer JavaScript in je browser om de promptgenerator te gebruiken.</p></noscript>
+<script>
+const FIELDS = [["category", "Type foto", "Photo category", [["Algemene fotografie", "General photography"], ["Portret", "Portrait"], ["Product", "Product"], ["Auto / voertuig", "Car / vehicle"], ["Interieur", "Interior"], ["Architectuur", "Architecture"], ["Landschap", "Landscape"], ["Mode", "Fashion"]]], ["edit", "Type bewerking", "Edit type", [["Volledige visuele redesign", "Complete visual redesign"], ["Alleen achtergrond", "Background only"], ["Kleding en styling", "Clothing and styling"], ["Kleuren en sfeer", "Color and mood"], ["Professionele fotobewerking", "Professional photo retouching"], ["Omgeving / interieur", "Environment / interior"]]], ["style", "Visuele stijl", "Visual style", [["Fotorealistisch", "Photorealistic"], ["Cinematografisch", "Cinematic"], ["Luxe en exclusief", "Luxury and exclusive"], ["Modern en minimalistisch", "Modern and minimal"], ["Vintage en retro", "Vintage and retro"], ["Futuristisch", "Futuristic"], ["Editorial / magazine", "Editorial / magazine"], ["Artistiek", "Artistic"], ["Scandinavisch", "Scandinavian"], ["Originele stijl", "Original style"]]], ["preserve", "Te behouden elementen", "Preserve", [["Hoofdonderwerp, identiteit en verhoudingen", "Main subject, identity and proportions"], ["Alle personen en gezichten", "All people and faces"], ["Productvorm en details", "Product shape and details"], ["Compositie en camerapositie", "Composition and camera position"], ["Alle originele elementen", "All original elements"], ["Creatieve vrijheid, herkenbaarheid waar passend", "Creative freedom, recognizability where appropriate"]]], ["background", "Achtergrond", "Background", [["Originele achtergrond", "Original background"], ["Passend bij de stijl", "Matching the chosen style"], ["Minimalistische studio", "Minimalist studio"], ["Luxe omgeving", "Luxury surroundings"], ["Natuurlijke omgeving", "Natural surroundings"], ["Stedelijke omgeving", "Urban surroundings"], ["Neutraal", "Neutral"], ["Fantasieomgeving", "Fantasy environment"]]], ["light", "Belichting", "Lighting", [["Zacht natuurlijk licht", "Soft natural light"], ["Cinematografisch", "Cinematic lighting"], ["Professioneel studiolicht", "Professional studio lighting"], ["Warm golden hour", "Warm golden-hour light"], ["Donker en dramatisch", "Dark and dramatic"], ["Helder en fris", "Bright and fresh"], ["Originele belichting", "Original lighting"]]], ["colors", "Kleurenpalet", "Color palette", [["Natuurlijke kleuren", "Natural colors"], ["Warme aardetinten", "Warm earth tones"], ["Koele tinten", "Cool tones"], ["Neutrale kleuren", "Neutral colors"], ["Pastelkleuren", "Pastels"], ["Levendige kleuren", "Vibrant colors"], ["Zwart-wit", "Black and white"], ["Originele kleuren", "Original colors"]]], ["mood", "Sfeer", "Mood", [["Elegant en professioneel", "Elegant and professional"], ["Gezellig en warm", "Cozy and warm"], ["Rustig en harmonieus", "Calm and harmonious"], ["Dramatisch en krachtig", "Dramatic and powerful"], ["Vrolijk en energiek", "Cheerful and energetic"], ["Mysterieus", "Mysterious"], ["Luxueus", "Luxurious"], ["Neutraal en realistisch", "Neutral and realistic"]]], ["aspect", "Beeldverhouding", "Aspect ratio", [["Originele verhouding", "Original aspect ratio"], ["1:1 – vierkant", "1:1 square"], ["4:5 – Instagram", "4:5 portrait"], ["9:16 – Stories / Reels", "9:16 vertical"], ["16:9 – breedbeeld", "16:9 widescreen"], ["3:2 – fotografie", "3:2 photography"]]], ["strength", "Mate van verandering", "Redesign intensity", [["Gemiddeld", "Moderate"], ["Subtiel", "Subtle"], ["Ingrijpend", "Substantial"], ["Maximaal creatief", "Maximum creativity"]]], ["language", "Taal van de prompt", "Prompt language", [["Nederlands", "Dutch"], ["Engels", "English"]]]];
+const RULES = [["Geen onnatuurlijke vervormingen", "Avoid unnatural distortions"], ["Voeg geen onnodige tekst of watermerken toe", "Do not add unnecessary text or watermarks"], ["Realistische texturen en hoogwaardige details", "Realistic textures and high-quality details"], ["Voeg geen extra personen of objecten toe", "Do not add extra people or objects"], ["Behoud de oorspronkelijke camera-invalshoek", "Preserve the original camera angle"], ["Behoud bestaande logo's en leesbare tekst waar relevant", "Preserve existing logos and readable text where relevant"]];
+const PRESETS = {"standaard": {}, "cinema": {"style": 1, "light": 1, "mood": 3, "background": 1}, "luxe": {"style": 2, "light": 2, "mood": 6, "background": 3, "colors": 3}, "product": {"category": 2, "edit": 4, "preserve": 2, "background": 2, "light": 2, "style": 0, "strength": 1}, "interieur": {"category": 4, "edit": 5, "style": 8, "colors": 1, "mood": 1, "background": 1}, "portret": {"category": 1, "edit": 4, "preserve": 1, "style": 6, "light": 0, "strength": 1}, "auto": {"category": 3, "style": 1, "light": 3, "background": 5, "mood": 3}, "architectuur": {"category": 5, "style": 3, "background": 0, "light": 0, "strength": 1}};
+const DEFAULT_RULES = [0, 1, 2];
+const LABELS={standaard:"Standaard",cinema:"Cinematografisch",luxe:"Luxe",product:"Productfotografie",interieur:"Interieur",portret:"Portret",auto:"Automotive",architectuur:"Architectuur"};
+const GROUPS=[["Foto & stijl",["category","edit","style","preserve"]],["Omgeving & sfeer",["background","light","colors","mood"]],["Compositie & afwerking",["aspect","strength"]]];
+const DRAFT_KEY="fotoRedesignStudio.web.v1.draft", SAVED_KEY="fotoRedesignStudio.web.v1.presets";
+const $=id=>document.getElementById(id);
+let storageWorks=true, toastTimer;
+function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3000)}
+function getStorage(key,fallback){try{const val=localStorage.getItem(key);return val===null?fallback:JSON.parse(val)}catch(e){storageWorks=false;return fallback}}
+function setStorage(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){storageWorks=false;return false}}
+function defaults(){return {values:Object.fromEntries(FIELDS.map(f=>[f[0],0])),rules:[...DEFAULT_RULES],extra:""}}
+function normalize(input){
+ const clean=defaults();
+ if(!input||typeof input!=="object")return clean;
+ for(const [k,,,options] of FIELDS){const i=input.values?.[k];if(Number.isInteger(i)&&i>=0&&i<options.length)clean.values[k]=i}
+ if(Array.isArray(input.rules))clean.rules=[...new Set(input.rules.filter(i=>Number.isInteger(i)&&i>=0&&i<RULES.length))].sort((a,b)=>a-b);
+ if(typeof input.extra==="string")clean.extra=input.extra.slice(0,800);
+ return clean;
+}
+function validName(n){return typeof n==="string"&&n.trim().length>0&&n.trim().length<=50&&!/[\x00-\x1f]/.test(n)}
+function normalizedPresets(list){const result=[],seen=new Set();if(!Array.isArray(list))return result;
+ for(const p of list){if(result.length>=100)break;if(!p||!validName(p.name)||!p.settings||typeof p.settings!=="object")continue;const n=p.name.trim(),key=n.toLocaleLowerCase("nl");if(seen.has(key))continue;seen.add(key);result.push({name:n,settings:normalize(p.settings)})}return result;
+}
+let state=normalize(getStorage(DRAFT_KEY,null)), saved=normalizedPresets(getStorage(SAVED_KEY,[]));
+function makePrompt(s){
+ const en=s.values.language===1;
+ const lines=[en?"Use the supplied photo as the visual reference. Redesign it according to the instructions below.":"Gebruik de aangeleverde foto als visuele referentie. Voer een redesign uit volgens onderstaande instructies.",""];
+ for(const [key,nl,english,options] of FIELDS){if(key!=="language")lines.push((en?english:nl)+": "+options[s.values[key]][en?1:0]+".")}
+ if(s.rules.length){lines.push("",en?"Constraints:":"Randvoorwaarden:");for(const i of s.rules)lines.push("- "+RULES[i][en?1:0]+".")}
+ if(s.extra.trim())lines.push("",en?"Additional instructions (as entered):":"Aanvullende instructies:",s.extra.trim());
+ lines.push("",en?"Apply these directions to the actual subject of the photo. Keep unchanged elements intact. Explicit preservation requirements and edit scope take priority if settings conflict. Produce a coherent, high-quality result.":"Pas de instructies toe op de werkelijke inhoud van de foto. Laat onderdelen die niet bewerkt worden intact. Bij tegenstrijdige keuzes hebben het behoud van specifieke elementen en het gekozen bewerkingsbereik voorrang. Zorg voor een samenhangend, hoogwaardig resultaat.");
+ return lines.join("\n");
+}
+function create(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function renderFields(){
+ for(const [heading,keys] of GROUPS){const section=create("div","group"),row=create("div","group-heading");row.append(create("h3","",heading),create("span","rule"));section.append(row);const grid=create("div","fields");
+ for(const key of keys){const field=FIELDS.find(f=>f[0]===key),wrap=create("div","field"),label=create("label","",field[1]),select=create("select");select.id="field-"+key;label.htmlFor=select.id;
+ field[3].forEach((choice,i)=>{const option=create("option","",choice[0]);option.value=String(i);select.append(option)});
+ select.addEventListener("change",()=>{state.values[key]=Number(select.value);$("preset-select").value="";updatePrompt()});wrap.append(label,select);grid.append(wrap)}
+ section.append(grid);$("field-groups").append(section)}
+ RULES.forEach((rule,i)=>{const label=create("label","check"),input=create("input");input.type="checkbox";input.id="rule-"+i;input.addEventListener("change",()=>{state.rules=RULES.map((_,j)=>j).filter(j=>$("rule-"+j).checked);$("preset-select").value="";updatePrompt()});label.append(input,create("span","",rule[0]));$("rule-grid").append(label)});
+ Object.entries(LABELS).forEach(([key,name])=>{const op=create("option","",name);op.value=key;$("preset-select").append(op)});
+}
+function syncFields(){for(const [key] of FIELDS){if(key!=="language")$("field-"+key).value=String(state.values[key])}RULES.forEach((_,i)=>$("rule-"+i).checked=state.rules.includes(i));$("extra").value=state.extra;updatePrompt()}
+function updatePrompt(){
+ const text=makePrompt(state);
+ $("prompt-output").textContent=text;
+ $("char-count").textContent=text.length.toLocaleString("nl-NL")+" tekens";
+ $("extra-count").textContent=state.extra.length+"/800";
+ $("lang-nl").setAttribute("aria-pressed",String(state.values.language===0));
+ $("lang-en").setAttribute("aria-pressed",String(state.values.language===1));
+ setStorage(DRAFT_KEY,state);
+ $("storage-status").textContent=storageWorks?"Lokaal opgeslagen":"Opslag niet beschikbaar";
+}
+function renderSaved(){
+ const list=$("saved-list");list.replaceChildren();$("preset-count").textContent=saved.length+" opgeslagen";$("export").disabled=saved.length===0;
+ if(!saved.length){list.append(create("p","empty","Nog geen presets. Sla jouw favoriete combinatie op."));return}
+ for(const p of saved){const row=create("div","saved-item");row.append(create("span","preset-name",p.name));const load=create("button","btn","Laden");load.type="button";load.setAttribute("aria-label","Laad "+p.name);load.onclick=()=>{state=normalize(p.settings);$("preset-select").value="";syncFields();notify("Preset geladen: "+p.name)};
+ const del=create("button","btn danger","Verwijder");del.type="button";del.setAttribute("aria-label","Verwijder "+p.name);del.onclick=()=>{if(confirm('Preset "'+p.name+'" verwijderen?')){saved=saved.filter(x=>x!==p);persistSaved();renderSaved();notify("Preset verwijderd")}};row.append(load,del);list.append(row)}
+}
+function persistSaved(){const ok=setStorage(SAVED_KEY,saved);$("storage-status").textContent=storageWorks?"Lokaal opgeslagen":"Opslag niet beschikbaar";return ok}
+function downloadFile(filename,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=create("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function copyPrompt(){const prompt=makePrompt(state);try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);notify("Prompt gekopieerd!");return}}catch(e){}
+ const area=create("textarea");area.value=prompt;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}area.remove();if(ok){notify("Prompt gekopieerd!")}else{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents($("prompt-output"));selection.removeAllRanges();selection.addRange(range);notify("Gebruik Ctrl+C of Cmd+C om de geselecteerde prompt te kopiëren.")}}
+$("preset-select").addEventListener("change",()=>{const key=$("preset-select").value;if(!Object.hasOwn(PRESETS,key))return;const language=state.values.language;state=defaults();Object.assign(state.values,PRESETS[key]);state.values.language=language;syncFields();notify("Startpreset: "+LABELS[key])});
+$("extra").addEventListener("input",()=>{state.extra=$("extra").value;$("preset-select").value="";updatePrompt()});
+$("lang-nl").addEventListener("click",()=>{state.values.language=0;updatePrompt()});
+$("lang-en").addEventListener("click",()=>{state.values.language=1;updatePrompt()});
+$("reset").addEventListener("click",()=>{state=defaults();$("preset-select").value="";syncFields();notify("Instellingen hersteld")});
+$("random").addEventListener("click",()=>{for(const key of ["style","background","light","colors","mood"]){const options=FIELDS.find(f=>f[0]===key)[3];state.values[key]=Math.floor(Math.random()*options.length)}$("preset-select").value="";syncFields();notify("Nieuwe willekeurige combinatie")});
+$("copy").addEventListener("click",copyPrompt);
+$("download").addEventListener("click",()=>{downloadFile("redesign-prompt.txt",makePrompt(state),"text/plain;charset=utf-8");notify("TXT-bestand aangeboden")});
+$("save").addEventListener("click",()=>{$("preset-name").value="";$("save-error").textContent="";$("save-dialog").showModal();$("preset-name").focus()});
+$("cancel-save").addEventListener("click",()=>$("save-dialog").close());
+$("save-form").addEventListener("submit",event=>{event.preventDefault();const name=$("preset-name").value.trim();const error=$("save-error");if(!validName(name)){error.textContent="Geef een geldige naam van 1–50 tekens.";return}if(saved.some(p=>p.name.toLocaleLowerCase("nl")===name.toLocaleLowerCase("nl"))){error.textContent="Deze naam bestaat al. Kies een andere naam.";return}if(saved.length>=100){error.textContent="Maximaal 100 presets. Verwijder er eerst één.";return}
+ saved.push({name,settings:normalize(state)});const persisted=persistSaved();renderSaved();$("save-dialog").close();notify(persisted?"Preset opgeslagen":"Preset alleen voor deze sessie; exporteer een back-up.")});
+$("export").addEventListener("click",()=>{downloadFile("redesign-presets.json",JSON.stringify({version:1,presets:saved},null,2),"application/json");notify("Back-up aangeboden")});
+$("import").addEventListener("click",()=>$("import-file").click());
+$("import-file").addEventListener("change",async()=>{const file=$("import-file").files[0];$("import-file").value="";if(!file)return;
+ try{if(file.size>500000)throw Error("Bestand is te groot");const obj=JSON.parse(await file.text());if(obj.version!==1||!Array.isArray(obj.presets))throw Error("Ongeldig presetbestand");const incoming=normalizedPresets(obj.presets);const names=new Set(saved.map(p=>p.name.toLocaleLowerCase("nl")));let added=0;
+ for(const p of incoming){if(saved.length>=100)break;const key=p.name.toLocaleLowerCase("nl");if(!names.has(key)){saved.push(p);names.add(key);added++}}const persisted=persistSaved();renderSaved();notify(added+" preset(s) toegevoegd. Bestaande namen overgeslagen."+(persisted?"":" Alleen deze sessie."))}
+ catch(e){notify("Import mislukt. Kies een geldige JSON-back-up van deze webapp.")}});
+renderFields();syncFields();renderSaved();
+</script>
+</body>
+</html>
